@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif IPS SMP — Aktivitas Manusia dalam Memenuhi Kebutuhan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #6C78AF;
+      --bg-lavender: #9C95CC;
+      --banner-dark: #66042A;
+      --banner-magenta: #A52854;
+      --gold: #E6AB6E;
+      --holo-blue: #5C9EFF;
+      --cream-panel: #EFDBD5;
+      --maroon-text: #520A18;
+
+      --gold-soft: rgba(230, 171, 110, 0.35);
+      --holo-glow: rgba(92, 158, 255, 0.55);
+      --deep-shadow: rgba(40, 12, 36, 0.45);
+      --ok-bg: #d9f4e6;
+      --ok-border: #1d7a4c;
+      --ok-text: #114c2f;
+      --err-bg: #fde2e7;
+      --err-border: #a52854;
+      --err-text: #66042a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--maroon-text);
+      background-color: var(--bg-base);
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    /* Futuristic Chamber Backdrop */
+    body {
+      background:
+        radial-gradient(circle at 50% 10%, rgba(92, 158, 255, 0.28) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 100%, rgba(156, 149, 204, 0.85) 0%, rgba(108, 120, 175, 0.92) 55%, #566298 100%);
+      position: relative;
+    }
+
+    /* Subtle futuristic wall grid & floor reflection */
+    .bg-chamber {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-chamber::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(92, 158, 255, 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(92, 158, 255, 0.13) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 72%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 72%);
+    }
+
+    .bg-chamber::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -80px;
+      height: 220px;
+      background: radial-gradient(ellipse at center, rgba(156, 149, 204, 0.72) 0%, rgba(92, 158, 255, 0.25) 45%, transparent 72%);
+      filter: blur(18px);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(102, 4, 42, 0.92), rgba(165, 40, 84, 0.85));
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 10px 16px;
+      box-shadow: 0 8px 24px var(--deep-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cream-panel);
+    }
+
+    .brand-orb {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #9fd0ff, var(--holo-blue) 55%, #2a4fa3 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 14px var(--holo-glow);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fff6f2;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 3D Raised Buttons */
+    .btn-raised {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, var(--banner-magenta) 0%, var(--banner-dark) 100%);
+      color: #fff7f4;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 20px;
+      cursor: pointer;
+      box-shadow:
+        0 4px 0 #3f021a,
+        0 8px 18px rgba(42, 4, 22, 0.42),
+        inset 0 2px 2px rgba(255, 255, 255, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn-raised:hover:not(:disabled) {
+      filter: brightness(1.09);
+      transform: translateY(-1px);
+      box-shadow:
+        0 5px 0 #3f021a,
+        0 10px 22px rgba(92, 158, 255, 0.35),
+        inset 0 2px 3px rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-raised:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow:
+        0 2px 0 #3f021a,
+        0 4px 10px rgba(42, 4, 22, 0.35),
+        inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-raised:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      filter: grayscale(0.25);
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.82rem;
+    }
+
+    .btn-holo {
+      background: linear-gradient(180deg, #6db0ff 0%, #3a75d8 100%);
+      border-color: var(--gold);
+      box-shadow:
+        0 4px 0 #1f4485,
+        0 6px 18px rgba(92, 158, 255, 0.48),
+        inset 0 2px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-holo:hover:not(:disabled) {
+      box-shadow:
+        0 5px 0 #1f4485,
+        0 10px 24px rgba(92, 158, 255, 0.65),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-ghost {
+      background: rgba(239, 219, 213, 0.14);
+      border: 1.5px solid var(--gold);
+      color: #fff6f2;
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(239, 219, 213, 0.26);
+      transform: translateY(-1px);
+      box-shadow: 0 0 12px rgba(230, 171, 110, 0.35);
+    }
+
+    .btn-ghost.active-tab {
+      background: linear-gradient(180deg, var(--banner-magenta), var(--banner-dark));
+      box-shadow: 0 0 14px rgba(230, 171, 110, 0.45);
+    }
+
+    /* Cream Content Panel */
+    .panel-cream {
+      background: var(--cream-panel);
+      color: var(--maroon-text);
+      border: 2.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow:
+        0 14px 36px var(--deep-shadow),
+        0 0 0 1px rgba(92, 158, 255, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-cream::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 16px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--holo-blue), var(--gold), var(--holo-blue), transparent);
+      opacity: 0.85;
+    }
+
+    /* Title Banner inside Hero */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--banner-dark) 0%, var(--banner-magenta) 52%, var(--banner-dark) 100%);
+      border: 2.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 24px 24px 22px;
+      color: #fff8f5;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 14px 32px var(--deep-shadow),
+        0 0 26px rgba(92, 158, 255, 0.28),
+        inset 0 2px 3px rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(92, 158, 255, 0.2);
+      border: 1px solid var(--holo-blue);
+      color: #dcecff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      box-shadow: 0 0 12px rgba(92, 158, 255, 0.35);
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+      font-size: clamp(1.3rem, 3vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-desc {
+      font-size: 0.94rem;
+      color: #f8e5e0;
+      max-width: 58ch;
+    }
+
+    .portal-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portal-svg {
+      width: 170px;
+      height: 170px;
+      max-width: 100%;
+      filter: drop-shadow(0 0 16px rgba(92, 158, 255, 0.65));
+    }
+
+    /* Formula Strip */
+    .formula-box {
+      background: linear-gradient(135deg, rgba(108, 120, 175, 0.16), rgba(156, 149, 204, 0.26));
+      border: 2px solid var(--holo-blue);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 0 16px rgba(92, 158, 255, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .formula-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--banner-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .formula-eq {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--banner-dark);
+      margin-bottom: 8px;
+    }
+
+    .eq-chip {
+      background: #fff7f4;
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 4px 10px;
+      color: var(--maroon-text);
+    }
+
+    .eq-op {
+      color: #255bc2;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .formula-note {
+      font-size: 0.85rem;
+      color: var(--maroon-text);
+      opacity: 0.92;
+    }
+
+    /* Topic Selection Grid */
+    .section-heading {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--banner-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .topic-pill {
+      border: 2px solid var(--gold);
+      background: #fff7f4;
+      color: var(--maroon-text);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topic-pill:hover {
+      border-color: var(--banner-magenta);
+      background: #f9e6e0;
+    }
+
+    .topic-pill.selected {
+      background: linear-gradient(180deg, var(--banner-magenta), var(--banner-dark));
+      color: #fff7f4;
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(102, 4, 42, 0.35);
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1.5px dashed rgba(82, 10, 24, 0.22);
+    }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--banner-magenta);
+      cursor: pointer;
+    }
+
+    .best-record {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--banner-dark);
+      background: rgba(230, 171, 110, 0.28);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 6px 12px;
+    }
+
+    /* Quiz HUD */
+    .quiz-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(102, 4, 42, 0.94), rgba(165, 40, 84, 0.88));
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 16px;
+      color: #fff6f2;
+      box-shadow: 0 8px 20px var(--deep-shadow);
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .hud-chip.holo {
+      border-color: var(--holo-blue);
+      box-shadow: 0 0 10px rgba(92, 158, 255, 0.35);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(40, 14, 45, 0.45);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(92, 158, 255, 0.5);
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--holo-blue), #97c8ff, var(--gold));
+      box-shadow: 0 0 12px var(--holo-blue);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Question Card */
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--banner-dark);
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .q-type-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #2151b0;
+      background: rgba(92, 158, 255, 0.18);
+      border: 1px solid var(--holo-blue);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .q-text {
+      font-size: clamp(1.05rem, 2.2vw, 1.22rem);
+      font-weight: 700;
+      color: var(--maroon-text);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* Visual Stimulus inside Questions (Case Study / SVG Curve) */
+    .stimulus-box {
+      background: linear-gradient(135deg, rgba(108, 120, 175, 0.18), rgba(156, 149, 204, 0.28));
+      border: 2px solid var(--holo-blue);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .store-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .store-card {
+      background: #fff9f7;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .store-name {
+      font-weight: 800;
+      color: var(--banner-dark);
+      font-size: 0.9rem;
+    }
+
+    .store-price {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--banner-magenta);
+      margin: 4px 0;
+    }
+
+    .store-qual {
+      font-size: 0.76rem;
+      color: var(--maroon-text);
+      opacity: 0.85;
+    }
+
+    /* Options List */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .options-grid.tf-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      background: #fff8f6;
+      color: var(--maroon-text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--banner-magenta);
+      background: #fcebe6;
+      box-shadow: 0 4px 14px rgba(102, 4, 42, 0.16);
+    }
+
+    .option-key {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, var(--banner-magenta), var(--banner-dark));
+      border: 1.5px solid var(--gold);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      box-shadow: 0 0 0 2px rgba(29, 122, 76, 0.25);
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--ok-border);
+      border-color: #8ee0b5;
+    }
+
+    .option-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      box-shadow: 0 0 0 2px rgba(165, 40, 84, 0.25);
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--err-border);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-body {
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .quiz-footer {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--maroon-text);
+      opacity: 0.75;
+    }
+
+    /* Result Dashboard */
+    .result-hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .score-ring-wrap {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      display: grid;
+      place-items: center;
+    }
+
+    .score-ring-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .score-big {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--banner-dark);
+      line-height: 1;
+    }
+
+    .score-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--maroon-text);
+      margin-top: 4px;
+    }
+
+    .rank-pill {
+      display: inline-block;
+      background: linear-gradient(180deg, var(--banner-magenta), var(--banner-dark));
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .metric-card {
+      background: #fff8f6;
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--banner-dark);
+    }
+
+    .metric-lbl {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--maroon-text);
+      opacity: 0.82;
+    }
+
+    .mastery-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .mastery-row {
+      background: #fff8f6;
+      border: 1.5px solid rgba(230, 171, 110, 0.75);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .mastery-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .mastery-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(108, 120, 175, 0.25);
+      overflow: hidden;
+    }
+
+    .mastery-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--holo-blue), var(--banner-magenta));
+    }
+
+    .review-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .review-item {
+      background: #fff9f7;
+      border: 1.5px solid var(--gold);
+      border-left: 5px solid var(--ok-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .review-item.rev-wrong {
+      border-left-color: var(--err-border);
+    }
+
+    /* Study / Ringkasan Materi View */
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .study-card {
+      background: #fff9f7;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(82, 10, 24, 0.08);
+    }
+
+    .study-card h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--banner-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .study-card p, .study-card li {
+      font-size: 0.86rem;
+      color: var(--maroon-text);
+      line-height: 1.5;
+    }
+
+    .study-card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+      display: grid;
+      gap: 4px;
+    }
+
+    /* Interactive Equilibrium Simulator in Study Tab */
+    .sim-box {
+      background: linear-gradient(135deg, rgba(102, 4, 42, 0.94), rgba(82, 10, 24, 0.94));
+      color: #fff6f2;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .sim-slider {
+      width: 100%;
+      accent-color: var(--holo-blue);
+      margin: 10px 0;
+      cursor: pointer;
+    }
+
+    .sim-readout {
+      background: rgba(92, 158, 255, 0.14);
+      border: 1.5px solid var(--holo-blue);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.86rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 8, 28, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--cream-panel);
+      color: var(--maroon-text);
+      border: 2.5px solid var(--gold);
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 720px) {
+      .hero-grid, .sim-grid, .result-hero {
+        grid-template-columns: 1fr;
+      }
+      .portal-visual {
+        order: -1;
+      }
+      .portal-svg {
+        width: 120px;
+        height: 120px;
+      }
+      .store-cards {
+        grid-template-columns: 1fr;
+      }
+      .options-grid.tf-grid {
+        grid-template-columns: 1fr;
+      }
+      .score-ring-wrap {
+        margin: 0 auto;
+      }
+      .panel-cream {
+        padding: 18px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-chamber" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-orb" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff8f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a14 14 0 0 1 0 18"></path>
+            <path d="M12 3a14 14 0 0 0 0 18"></path>
+            <path d="M3 12h18"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">PORTAL KUIS IPS SMP</div>
+          <div class="brand-sub">Aktivitas Manusia dalam Memenuhi Kebutuhan</div>
+        </div>
+      </div>
+
+      <nav class="nav-actions" aria-label="Navigasi utama">
+        <button id="navHomeBtn" type="button" class="btn-raised btn-sm btn-ghost active-tab">Beranda Kuis</button>
+        <button id="navStudyBtn" type="button" class="btn-raised btn-sm btn-ghost">Ringkasan Materi</button>
+        <button id="soundToggleBtn" type="button" class="btn-raised btn-sm btn-ghost" aria-pressed="true" title="Aktifkan/Matikan efek suara">🔊 Suara: Aktif</button>
+      </nav>
+    </header>
+
+    <!-- VIEW 1: HOME / LOBBY -->
+    <main id="viewHome">
+      <section class="hero-banner">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge">✦ IPS SMP • 7 Tujuan Pembelajaran • 15 Soal Interaktif</div>
+            <h1 class="hero-title">Aktivitas Manusia dalam Memenuhi Kebutuhan</h1>
+            <p class="hero-desc">
+              Uji pemahamanmu tentang kelangkaan, klasifikasi kebutuhan, skala prioritas, prinsip ekonomi,
+              produksi–distribusi–konsumsi, hukum permintaan–penawaran, pasar, hingga peran IPTEK dan kewirausahaan.
+            </p>
+          </div>
+          <div class="portal-visual" aria-hidden="true">
+            <svg class="portal-svg" viewBox="0 0 200 200">
+              <defs>
+                <radialGradient id="portalCore" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                  <stop offset="35%" stop-color="#5C9EFF" stop-opacity="0.85" />
+                  <stop offset="72%" stop-color="#9C95CC" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#66042A" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="100" r="88" fill="none" stroke="#E6AB6E" stroke-width="3" stroke-dasharray="10 6" />
+              <circle cx="100" cy="100" r="72" fill="none" stroke="#5C9EFF" stroke-width="3.5" />
+              <circle cx="100" cy="100" r="58" fill="url(#portalCore)" />
+              <path d="M62 118 L86 96 L104 108 L138 74" fill="none" stroke="#fff8f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="138" cy="74" r="5" fill="#E6AB6E" stroke="#66042A" stroke-width="2" />
+              <path d="M58 134 H142" stroke="#E6AB6E" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-cream" style="margin-top: 18px;">
+        <div class="formula-box">
+          <div class="formula-label">⚡ Rumus Inti Masalah Ekonomi</div>
+          <div class="formula-eq">
+            <span class="eq-chip">Kebutuhan</span>
+            <span class="eq-op">&gt;</span>
+            <span class="eq-chip">Alat Pemuas</span>
+            <span class="eq-op">&rArr;</span>
+            <span class="eq-chip">Kelangkaan</span>
+            <span class="eq-op">&rArr;</span>
+            <span class="eq-chip">Masalah Ekonomi</span>
+          </div>
+          <p class="formula-note">
+            <strong>Catatan penting:</strong> Kelangkaan <em>bukan</em> berarti barang tidak ada sama sekali, melainkan jumlah alat pemuas lebih sedikit dibanding kebutuhan sehingga memerlukan pengorbanan.
+          </p>
+        </div>
+
+        <div class="section-heading">🎯 Pilih Cakupan Topik Kuis</div>
+        <div id="topicPills" class="topic-pills" role="group" aria-label="Filter topik kuis"></div>
+
+        <div class="settings-row">
+          <div class="toggle-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="shuffleToggle" checked />
+              Acak urutan soal
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="timerToggle" checked />
+              Tampilkan pencatat waktu
+            </label>
+          </div>
+          <div id="bestScoreBadge" class="best-record">Skor Terbaik: Belum ada</div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+          <button id="startQuizBtn" type="button" class="btn-raised">
+            <span>🚀</span><span>Mulai Kuis (<span id="selectedCountLabel">15</span> Soal)</span>
+          </button>
+          <button id="openStudyFromHomeBtn" type="button" class="btn-raised btn-holo">
+            📘 Baca Ringkasan &amp; Simulasi Kurva
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: QUIZ ARENA -->
+    <section id="viewQuiz" class="hidden" aria-live="polite">
+      <div class="quiz-hud">
+        <div class="hud-stats">
+          <span class="hud-chip holo">Soal <strong id="hudQNum">1</strong> / <strong id="hudQTotal">15</strong></span>
+          <span class="hud-chip">Skor: <strong id="hudScore">0</strong></span>
+          <span class="hud-chip">Beruntun: <strong id="hudStreak">0</strong>🔥</span>
+          <span id="hudTimerChip" class="hud-chip holo">⏱ <strong id="hudTimer">00:00</strong></span>
+        </div>
+        <button id="exitQuizBtn" type="button" class="btn-raised btn-sm btn-ghost">Keluar</button>
+        <div class="progress-track" aria-label="Progres kuis">
+          <div id="quizProgressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <article class="panel-cream" style="margin-top: 14px;">
+        <div class="q-meta">
+          <span id="qTopicTag" class="q-tag">Topik</span>
+          <span id="qTypeBadge" class="q-type-badge">Pilihan Ganda</span>
+        </div>
+
+        <h2 id="qText" class="q-text"></h2>
+        <div id="qStimulus" class="stimulus-box hidden"></div>
+        <div id="qOptions" class="options-grid"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden">
+          <div id="feedbackTitle" class="feedback-title"></div>
+          <div id="feedbackBody" class="feedback-body"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <span class="kbd-hint">Pintasan keyboard: <strong>A–D</strong> untuk memilih, <strong>Enter</strong> untuk lanjut</span>
+          <button id="nextBtn" type="button" class="btn-raised hidden">Soal Berikutnya ➜</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="viewResult" class="hidden">
+      <div class="panel-cream">
+        <div class="result-hero">
+          <div class="score-ring-wrap">
+            <svg width="148" height="148" viewBox="0 0 148 148">
+              <circle cx="74" cy="74" r="62" fill="none" stroke="rgba(108,120,175,0.28)" stroke-width="12" />
+              <circle id="resultRingCircle" cx="74" cy="74" r="62" fill="none" stroke="#5C9EFF" stroke-width="12"
+                stroke-linecap="round" stroke-dasharray="389.56" stroke-dashoffset="389.56"
+                transform="rotate(-90 74 74)" style="transition: stroke-dashoffset 0.7s ease;" />
+            </svg>
+            <div class="score-ring-center">
+              <div id="resultScoreVal" class="score-big">0</div>
+              <div class="score-sub">NILAI AKHIR</div>
+            </div>
+          </div>
+
+          <div>
+            <span id="resultRankPill" class="rank-pill">Penjelajah Ekonomi</span>
+            <h2 id="resultHeadline" style="font-size: 1.35rem; color: var(--banner-dark); margin-bottom: 6px;">Kuis Selesai!</h2>
+            <p id="resultSubtext" style="font-size: 0.92rem;"></p>
+            <div class="result-metrics">
+              <div class="metric-card">
+                <div id="resCorrectVal" class="metric-val">0/15</div>
+                <div class="metric-lbl">Jawaban Benar</div>
+              </div>
+              <div class="metric-card">
+                <div id="resStreakVal" class="metric-val">0</div>
+                <div class="metric-lbl">Beruntun Terbaik</div>
+              </div>
+              <div class="metric-card">
+                <div id="resTimeVal" class="metric-val">00:00</div>
+                <div class="metric-lbl">Waktu Pengerjaan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading">📊 Penguasaan per Tujuan Pembelajaran</div>
+        <div id="masteryList" class="mastery-list"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px;">
+          <button id="retryAllBtn" type="button" class="btn-raised">🔄 Ulangi Kuis</button>
+          <button id="retryWrongBtn" type="button" class="btn-raised btn-holo hidden">🎯 Latih Soal yang Salah</button>
+          <button id="backHomeBtn" type="button" class="btn-raised btn-ghost" style="color: var(--maroon-text); border-color: var(--banner-dark);">🏠 Kembali ke Beranda</button>
+        </div>
+
+        <div class="review-controls">
+          <div class="section-heading" style="margin-bottom: 0;">📝 Pembahasan Jawaban</div>
+          <div class="topic-pills" style="margin-bottom: 0;">
+            <button type="button" class="topic-pill selected" data-rev-filter="all">Semua</button>
+            <button type="button" class="topic-pill" data-rev-filter="wrong">Salah Saja</button>
+            <button type="button" class="topic-pill" data-rev-filter="correct">Benar Saja</button>
+          </div>
+        </div>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: STUDY / RINGKASAN MATERI -->
+    <section id="viewStudy" class="hidden">
+      <div class="panel-cream">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+          <h2 style="font-size: 1.3rem; color: var(--banner-dark);">📘 Ringkasan Materi IPS SMP</h2>
+          <button id="startFromStudyBtn" type="button" class="btn-raised btn-sm">🚀 Langsung Mulai Kuis</button>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-label">⚡ Inti Masalah Ekonomi</div>
+          <div class="formula-eq">
+            <span class="eq-chip">Kebutuhan</span>
+            <span class="eq-op">&gt;</span>
+            <span class="eq-chip">Alat Pemuas</span>
+            <span class="eq-op">&rArr;</span>
+            <span class="eq-chip">Kelangkaan</span>
+            <span class="eq-op">&rArr;</span>
+            <span class="eq-chip">Masalah Ekonomi</span>
+          </div>
+          <p class="formula-note">
+            Manusia adalah <strong>makhluk ekonomi</strong> (<em>homo economicus</em>) sekaligus <strong>makhluk sosial</strong>. Ketidakseimbangan kebutuhan yang tidak terbatas dengan alat pemuas yang terbatas menimbulkan kelangkaan.
+          </p>
+        </div>
+
+        <div class="study-grid">
+          <div class="study-card">
+            <h3>1. Klasifikasi Kebutuhan &amp; Prioritas</h3>
+            <ul>
+              <li><strong>Intensitas:</strong> Primer (makan, pakaian, rumah), Sekunder (lemari, radio), Tersier (barang mewah).</li>
+              <li><strong>Sifat:</strong> Jasmani (makan, obat, olahraga) &amp; Rohani (rekreasi, pendidikan, ibadah).</li>
+              <li><strong>Waktu:</strong> Sekarang &amp; Masa depan (menabung pendidikan anak).</li>
+              <li><strong>Subjek:</strong> Individual (sepatu, kacamata) &amp; Kelompok (jalan, jembatan, sekolah, pasar).</li>
+              <li><strong>Skala Prioritas:</strong> Urutan kebutuhan dari yang paling penting karena penghasilan terbatas.</li>
+            </ul>
+          </div>
+
+          <div class="study-card">
+            <h3>2. Alat Pemuas Kebutuhan (Barang)</h3>
+            <ul>
+              <li><strong>Cara memperoleh:</strong> Ekonomis (terbatas, butuh pengorbanan) vs Bebas (melimpah, sinar matahari &amp; udara).</li>
+              <li><strong>Hubungan barang:</strong> Substitusi (saling mengganti: nasi–singkong) vs Komplementer (saling melengkapi: motor–bensin).</li>
+              <li><strong>Tujuan:</strong> Produksi/modal (mesin) vs Konsumsi (buku, alat tulis).</li>
+              <li><strong>Proses:</strong> Mentah (padi) &rarr; Setengah jadi (tepung) &rarr; Jadi (nasi, kue).</li>
+            </ul>
+          </div>
+
+          <div class="study-card">
+            <h3>3. Tindakan, Motif &amp; Prinsip Ekonomi</h3>
+            <ul>
+              <li><strong>Tindakan ekonomi:</strong> Rasional, jujur, dan bertanggung jawab.</li>
+              <li><strong>Motif ekonomi:</strong> Memenuhi kebutuhan, berbuat sosial, memperoleh penghargaan, dan memperoleh kekuasaan.</li>
+              <li><strong>Prinsip ekonomi:</strong> Pengorbanan sekecil mungkin untuk hasil tertentu, atau hasil maksimal dari pengorbanan tertentu (bukan pelit, melainkan rasional).</li>
+            </ul>
+          </div>
+
+          <div class="study-card">
+            <h3>4. Produksi, Distribusi &amp; Konsumsi</h3>
+            <ul>
+              <li><strong>Produksi (What, How, Whom):</strong> Menambah nilai guna — <em>Form</em> (kedelai&rarr;tahu), <em>Place</em> (pasir ke toko bangunan), <em>Time</em> (payung saat hujan), <em>Ownership</em> (sepatu dibeli konsumen).</li>
+              <li><strong>Distribusi:</strong> Langsung (pedagang sate), semi langsung, tidak langsung (agen/grosir/pengecer).</li>
+              <li><strong>Konsumsi:</strong> Berangsur (buku, sepeda) vs sekaligus habis (makanan). Pelaku: rumah tangga keluarga, perusahaan, negara (APBN).</li>
+            </ul>
+          </div>
+
+          <div class="study-card">
+            <h3>5. Permintaan, Penawaran &amp; Pasar</h3>
+            <ul>
+              <li><strong>Hukum Permintaan:</strong> Harga naik &rarr; jumlah diminta turun (kurva turun kiri atas ke kanan bawah). Jenis: efektif vs potensial.</li>
+              <li><strong>Hukum Penawaran:</strong> Harga naik &rarr; jumlah ditawarkan naik (kurva naik kiri bawah ke kanan atas).</li>
+              <li><strong>Pasar:</strong> Fungsi distribusi, pembentuk harga (harga keseimbangan), dan promosi. Struktur: persaingan sempurna vs tidak sempurna.</li>
+            </ul>
+          </div>
+
+          <div class="study-card">
+            <h3>6. IPTEK, Kreativitas &amp; Inovasi</h3>
+            <ul>
+              <li><strong>Peran IPTEK:</strong> Mempermudah produksi (mesin), mempercepat distribusi, memudahkan konsumsi.</li>
+              <li><strong>Dampak negatif IPTEK:</strong> Polusi, kerusakan lingkungan, rasa malas akibat gawai berlebih &rarr; gunakan secara bijak.</li>
+              <li><strong>Kreativitas:</strong> Melahirkan gagasan/karya baru. <strong>Inovasi:</strong> Menerapkan penelitian/eksperimen agar produk lebih menarik, berkualitas, dan berdaya saing.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Equilibrium Curve Explorer -->
+        <div class="sim-box">
+          <div style="font-weight: 800; font-size: 1rem; color: var(--gold); margin-bottom: 10px;">
+            📈 Eksplorasi Interaktif: Hukum Permintaan, Penawaran &amp; Harga Keseimbangan
+          </div>
+          <div class="sim-grid">
+            <div>
+              <svg id="simSvg" viewBox="0 0 320 210" style="width: 100%; height: auto; background: rgba(20, 12, 34, 0.55); border-radius: 14px; border: 1.5px solid var(--holo-blue);">
+                <!-- Axes -->
+                <line x1="42" y1="20" x2="42" y2="178" stroke="#E6AB6E" stroke-width="2" />
+                <line x1="42" y1="178" x2="296" y2="178" stroke="#E6AB6E" stroke-width="2" />
+                <text x="14" y="28" fill="#E6AB6E" font-size="11" font-weight="700">P</text>
+                <text x="288" y="195" fill="#E6AB6E" font-size="11" font-weight="700">Q</text>
+                <!-- Demand Curve (D) -->
+                <line x1="66" y1="36" x2="270" y2="162" stroke="#5C9EFF" stroke-width="3.5" stroke-linecap="round" />
+                <text x="274" y="164" fill="#5C9EFF" font-size="12" font-weight="800">D</text>
+                <!-- Supply Curve (S) -->
+                <line x1="66" y1="162" x2="270" y2="36" stroke="#E6AB6E" stroke-width="3.5" stroke-linecap="round" />
+                <text x="274" y="42" fill="#E6AB6E" font-size="12" font-weight="800">S</text>
+                <!-- Equilibrium Point -->
+                <circle cx="168" cy="99" r="5" fill="#fff" stroke="#A52854" stroke-width="2.5" />
+                <text x="176" y="95" fill="#fff" font-size="11" font-weight="700">E (Keseimbangan)</text>
+                <!-- Dynamic Price Line -->
+                <line id="simPriceLine" x1="42" y1="99" x2="280" y2="99" stroke="#ff7fb0" stroke-width="2" stroke-dasharray="5 4" />
+                <circle id="simDotD" cx="168" cy="99" r="5.5" fill="#5C9EFF" stroke="#fff" stroke-width="1.5" />
+                <circle id="simDotS" cx="168" cy="99" r="5.5" fill="#E6AB6E" stroke="#fff" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div>
+              <label for="priceSlider" style="font-size: 0.88rem; font-weight: 700; display: block;">
+                Geser Tingkat Harga (P): <span id="simPriceLabel" style="color: var(--gold);">Rp50.000</span>
+              </label>
+              <input id="priceSlider" class="sim-slider" type="range" min="20" max="80" step="10" value="50" />
+              <div class="sim-readout">
+                <div>Jumlah Diminta (<strong>Qd</strong>): <strong id="simQd" style="color: #8cc2ff;">50 unit</strong></div>
+                <div>Jumlah Ditawarkan (<strong>Qs</strong>): <strong id="simQs" style="color: var(--gold);">50 unit</strong></div>
+                <div>Status Pasar: <strong id="simStatus">Harga Keseimbangan (Qd = Qs)</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Exit Confirmation Modal -->
+  <div id="exitModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal-card">
+      <h3 id="exitModalTitle" style="font-size: 1.1rem; color: var(--banner-dark); margin-bottom: 8px;">Keluar dari Kuis?</h3>
+      <p style="font-size: 0.9rem;">Progres jawaban pada sesi ini belum selesai dan akan direset jika kamu kembali ke beranda.</p>
+      <div class="modal-actions">
+        <button id="cancelExitBtn" type="button" class="btn-raised btn-sm btn-ghost" style="color: var(--maroon-text); border-color: var(--banner-dark);">Lanjutkan Kuis</button>
+        <button id="confirmExitBtn" type="button" class="btn-raised btn-sm">Ya, Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // === TOPIC DEFINITIONS ===
+      const TOPICS = [
+        { id: 'all', label: 'Semua Topik (15 Soal)' },
+        { id: 'kelangkaan', label: 'Kelangkaan & Kebutuhan' },
+        { id: 'barang_prinsip', label: 'Alat Pemuas & Prinsip Ekonomi' },
+        { id: 'kegiatan', label: 'Produksi, Distribusi & Konsumsi' },
+        { id: 'pasar', label: 'Permintaan, Penawaran & Pasar' },
+        { id: 'iptek', label: 'IPTEK & Kewirausahaan' }
+      ];
+
+      // === 15 GROUNDED QUESTIONS COVERING ALL 7 TUJUAN PEMBELAJARAN ===
+      const QUESTION_BANK = [
+        {
+          id: 'q1',
+          topic: 'kelangkaan',
+          tp: 'TP 1 • Kelangkaan & Masalah Ekonomi',
+          type: 'Pilihan Ganda',
+          question: 'Mengapa kelangkaan disebut sebagai inti dari masalah ekonomi?',
+          options: [
+            'Karena jumlah kebutuhan manusia tidak terbatas, sedangkan alat pemuas kebutuhan jumlahnya terbatas.',
+            'Karena manusia tidak mau bekerja sama dengan orang lain sebagai makhluk sosial.',
+            'Karena semua barang di alam hanya bisa diperoleh tanpa pengorbanan apa pun.',
+            'Karena pemerintah tidak pernah menyusun rancangan APBN setiap tahun.'
+          ],
+          answer: 0,
+          explanation: 'Inti masalah ekonomi dirumuskan sebagai Kebutuhan > Alat Pemuas ⇒ Kelangkaan ⇒ Masalah Ekonomi. Kebutuhan manusia tidak terbatas, sementara barang, jasa, dan sumber daya terbatas.'
+        },
+        {
+          id: 'q2',
+          topic: 'kelangkaan',
+          tp: 'TP 1 • Konsep Kelangkaan',
+          type: 'Benar / Salah',
+          isTrueFalse: true,
+          question: 'Cek Fakta: "Kelangkaan berarti suatu barang atau jasa sama sekali tidak ada di suatu daerah."',
+          options: [
+            'Benar — kelangkaan hanya terjadi saat barang habis total.',
+            'Salah — kelangkaan berarti alat pemuas lebih sedikit dibanding kebutuhan sehingga butuh pengorbanan.'
+          ],
+          answer: 1,
+          explanation: 'Kelangkaan bukan berarti barang tidak ada sama sekali. Kelangkaan adalah ketidakseimbangan relatif: jumlah alat pemuas lebih sedikit dibanding kebutuhan, sehingga untuk memperolehnya diperlukan pengorbanan.'
+        },
+        {
+          id: 'q3',
+          topic: 'kelangkaan',
+          tp: 'TP 2 • Klasifikasi Kebutuhan',
+          type: 'Pilihan Ganda',
+          question: 'Jalan raya, jembatan, sekolah, dan pasar dibangun untuk digunakan bersama oleh masyarakat. Menurut subjeknya, fasilitas tersebut termasuk kebutuhan...',
+          options: [
+            'Individual',
+            'Kelompok',
+            'Tersier',
+            'Masa depan'
+          ],
+          answer: 1,
+          explanation: 'Menurut subjeknya, kebutuhan dibedakan menjadi kebutuhan individual (perorangan, seperti sepatu dan kacamata) dan kebutuhan kelompok yang dipenuhi bersama (jalan, jembatan, sekolah, pasar).'
+        },
+        {
+          id: 'q4',
+          topic: 'kelangkaan',
+          tp: 'TP 2 • Klasifikasi Kebutuhan',
+          type: 'Pilihan Ganda',
+          question: 'Orang tua menyisihkan sebagian pendapatan setiap bulan untuk menabung biaya pendidikan anak di masa mendatang. Menurut waktunya, hal ini termasuk kebutuhan...',
+          options: [
+            'Kebutuhan sekarang',
+            'Kebutuhan jasmani',
+            'Kebutuhan masa depan',
+            'Kebutuhan primer'
+          ],
+          answer: 2,
+          explanation: 'Berdasarkan waktunya, kebutuhan yang dapat ditunda dan dipersiapkan sejak dini seperti menabung untuk pendidikan anak disebut kebutuhan masa depan.'
+        },
+        {
+          id: 'q5',
+          topic: 'kelangkaan',
+          tp: 'TP 2 • Skala Prioritas',
+          type: 'Pilihan Ganda',
+          question: 'Karena kebutuhan manusia sangat banyak sementara penghasilan terbatas, langkah rasional yang perlu disusun seseorang adalah...',
+          options: [
+            'Membeli barang tersier terlebih dahulu agar status sosial meningkat',
+            'Menyusun skala prioritas berdasarkan tingkat kepentingan kebutuhan',
+            'Menghabiskan seluruh penghasilan untuk kebutuhan sekarang saja',
+            'Menunda semua kebutuhan jasmani dan rohani tanpa batas waktu'
+          ],
+          answer: 1,
+          explanation: 'Skala prioritas adalah daftar urutan kebutuhan berdasarkan tingkat kepentingannya, sehingga penghasilan yang terbatas digunakan untuk memenuhi kebutuhan paling mendesak terlebih dahulu.'
+        },
+        {
+          id: 'q6',
+          topic: 'barang_prinsip',
+          tp: 'TP 3 • Barang Ekonomis & Bebas',
+          type: 'Pilihan Ganda',
+          question: 'Sinar matahari dan udara tersedia melimpah di alam serta dapat dimanfaatkan tanpa pengorbanan. Berdasarkan cara memperolehnya, keduanya termasuk...',
+          options: [
+            'Barang ekonomis',
+            'Barang bebas',
+            'Barang setengah jadi',
+            'Barang produksi'
+          ],
+          answer: 1,
+          explanation: 'Barang bebas jumlahnya melimpah dan dapat diperoleh tanpa pengorbanan (seperti sinar matahari dan udara), berbeda dengan barang ekonomis yang terbatas sehingga perlu pengorbanan.'
+        },
+        {
+          id: 'q7',
+          topic: 'barang_prinsip',
+          tp: 'TP 3 • Substitusi & Komplementer',
+          type: 'Pilihan Ganda',
+          question: 'Sepeda motor tidak dapat dijalankan tanpa bensin karena keduanya saling melengkapi. Berdasarkan hubungannya dengan barang lain, pasangan tersebut disebut barang...',
+          options: [
+            'Substitusi',
+            'Komplementer',
+            'Mentah',
+            'Bebas'
+          ],
+          answer: 1,
+          explanation: 'Barang komplementer adalah barang yang saling melengkapi dalam penggunaannya (seperti motor dengan bensin), sedangkan barang substitusi saling menggantikan (seperti nasi dengan singkong).'
+        },
+        {
+          id: 'q8',
+          topic: 'barang_prinsip',
+          tp: 'TP 4 • Motif Ekonomi',
+          type: 'Pilihan Ganda',
+          question: 'Seorang wirausahawan menyisihkan sebagian keuntungannya untuk membantu korban bencana dan membangun fasilitas belajar gratis. Tindakan tersebut terutama didorong oleh motif ekonomi...',
+          options: [
+            'Memperoleh kekuasaan',
+            'Memperoleh penghargaan',
+            'Berbuat sosial',
+            'Memenuhi kebutuhan primer'
+          ],
+          answer: 2,
+          explanation: 'Motif ekonomi meliputi memenuhi kebutuhan, berbuat sosial, memperoleh penghargaan, dan memperoleh kekuasaan. Membantu sesama secara tulus mencerminkan motif berbuat sosial.'
+        },
+        {
+          id: 'q9',
+          topic: 'barang_prinsip',
+          tp: 'TP 4 • Prinsip Ekonomi',
+          type: 'Studi Kasus',
+          stimulusType: 'stores',
+          question: 'Raka ingin membeli sepatu sekolah dengan merek dan kualitas yang persis sama. Berdasarkan prinsip ekonomi, toko mana yang paling tepat dipilih Raka?',
+          options: [
+            'Toko A (Rp150.000) karena harganya paling tinggi',
+            'Toko B (Rp149.000) karena memberi hasil sama dengan pengorbanan paling kecil',
+            'Toko C (Rp149.500) karena berada di harga tengah',
+            'Semua toko sama saja karena prinsip ekonomi berarti tidak perlu membandingkan harga'
+          ],
+          answer: 1,
+          explanation: 'Prinsip ekonomi bukan berarti pelit, melainkan berpikir rasional membandingkan pengorbanan dan hasil. Toko B (Rp149.000) adalah pilihan terbaik karena memberikan kualitas sepatu yang sama dengan pengorbanan terkecil.'
+        },
+        {
+          id: 'q10',
+          topic: 'kegiatan',
+          tp: 'TP 5 • Produksi & Nilai Guna',
+          type: 'Pilihan Ganda',
+          question: 'Pasir di sungai akan memiliki nilai guna lebih tinggi setelah diangkut dan dijual di toko bangunan dekat permukiman. Kegiatan tersebut menambah nilai guna...',
+          options: [
+            'Bentuk (form utility)',
+            'Tempat (place utility)',
+            'Waktu (time utility)',
+            'Kepemilikan (ownership utility)'
+          ],
+          answer: 1,
+          explanation: 'Place utility menambah nilai guna barang karena perpindahan tempat, misalnya pasir dari sungai yang dipindahkan ke toko bangunan. Form utility mengubah bentuk, time utility terkait waktu, dan ownership utility terkait kepemilikan.'
+        },
+        {
+          id: 'q11',
+          topic: 'kegiatan',
+          tp: 'TP 5 • Distribusi & Konsumsi',
+          type: 'Pilihan Ganda',
+          question: 'Pedagang sate yang mengolah sekaligus menjual langsung dagangannya kepada pembeli tanpa melalui agen atau grosir menerapkan cara distribusi...',
+          options: [
+            'Distribusi langsung',
+            'Distribusi semi langsung',
+            'Distribusi tidak langsung',
+            'Distribusi regional'
+          ],
+          answer: 0,
+          explanation: 'Distribusi langsung terjadi saat produsen menyalurkan barang langsung ke konsumen (seperti pedagang sate). Semi langsung memakai perantara bagian dari produsen, sedangkan tidak langsung melalui agen, grosir, dan pedagang kecil.'
+        },
+        {
+          id: 'q12',
+          topic: 'pasar',
+          tp: 'TP 6 • Hukum Permintaan',
+          type: 'Grafik Hologram',
+          stimulusType: 'demandCurve',
+          question: 'Perhatikan grafik kurva permintaan (D) yang menurun dari kiri atas ke kanan bawah di atas. Menurut hukum permintaan, apabila harga barang naik, maka...',
+          options: [
+            'Jumlah barang yang diminta akan bertambah',
+            'Jumlah barang yang diminta akan turun',
+            'Jumlah barang yang ditawarkan akan selalu nol',
+            'Kurva permintaan berubah naik dari kiri bawah ke kanan atas'
+          ],
+          answer: 1,
+          explanation: 'Menurut hukum permintaan, bila harga naik maka jumlah barang yang diminta turun, dan bila harga turun maka jumlah yang diminta naik. Oleh karena itu kurva permintaan menurun dari kiri atas ke kanan bawah.'
+        },
+        {
+          id: 'q13',
+          topic: 'pasar',
+          tp: 'TP 6 • Harga Keseimbangan & Pasar',
+          type: 'Pilihan Ganda',
+          question: 'Melalui proses tawar-menawar di pasar, penjual dan pembeli menyepakati tingkat harga saat jumlah barang yang diminta sama dengan jumlah barang yang ditawarkan. Harga tersebut disebut...',
+          options: [
+            'Harga pokok produksi',
+            'Harga permintaan potensial',
+            'Harga keseimbangan (harga pasar)',
+            'Harga persaingan tidak sempurna'
+          ],
+          answer: 2,
+          explanation: 'Harga yang disepakati penjual dan pembeli ketika jumlah diminta sama dengan jumlah ditawarkan disebut harga keseimbangan atau harga pasar. Ini menunjukkan fungsi pasar sebagai pembentuk harga.'
+        },
+        {
+          id: 'q14',
+          topic: 'iptek',
+          tp: 'TP 7 • Peran & Dampak IPTEK',
+          type: 'Benar / Salah',
+          isTrueFalse: true,
+          question: 'Cek Fakta: "Perkembangan IPTEK dalam kegiatan ekonomi hanya membawa dampak positif tanpa menimbulkan dampak negatif."',
+          options: [
+            'Benar — IPTEK selalu menguntungkan dan bebas dampak negatif.',
+            'Salah — selain memudahkan ekonomi, IPTEK juga dapat memicu polusi, kerusakan lingkungan, dan rasa malas.'
+          ],
+          answer: 1,
+          explanation: 'IPTEK mempermudah produksi, distribusi, dan konsumsi, tetapi juga membawa dampak negatif seperti polusi, kerusakan lingkungan, dan rasa malas akibat penggunaan gawai berlebihan. Karena itu IPTEK harus digunakan secara bijak.'
+        },
+        {
+          id: 'q15',
+          topic: 'iptek',
+          tp: 'TP 7 • Kreativitas & Inovasi',
+          type: 'Pilihan Ganda',
+          question: 'Penciptaan atau penerapan hasil penelitian dan eksperimen untuk menghasilkan produk yang lebih menarik, berkualitas, nyaman, dan berdaya saing disebut...',
+          options: [
+            'Distribusi tidak langsung',
+            'Inovasi',
+            'Kelangkaan relatif',
+            'Permintaan efektif'
+          ],
+          answer: 1,
+          explanation: 'Inovasi adalah penciptaan atau penemuan hasil penelitian dan eksperimen yang diterapkan untuk menghasilkan produk lebih menarik, berkualitas, nyaman, dan berdaya saing, sedangkan kreativitas adalah kemampuan melahirkan gagasan/karya baru.'
+        }
+      ];
+
+      // === STATE ===
+      const state = {
+        view: 'home', // 'home' | 'quiz' | 'result' | 'study'
+        selectedTopic: 'all',
+        shuffle: true,
+        showTimer: true,
+        soundEnabled: true,
+        questions: [],
+        currentIndex: 0,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        answered: false,
+        records: [], // { q, chosenIndex, isCorrect }
+        elapsedSeconds: 0,
+        timerId: null,
+        reviewFilter: 'all'
+      };
+
+      // === AUDIO SYNTH (Web Audio API) ===
+      let audioCtx = null;
+      function playTone(type) {
+        if (!state.soundEnabled) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === 'correct') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.08);
+            osc.frequency.setValueAtTime(783.99, now + 0.16);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+            osc.start(now);
+            osc.stop(now + 0.35);
+          } else if (type === 'wrong') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(240, now);
+            osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now);
+            osc.stop(now + 0.26);
+          } else if (type === 'finish') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.1);
+            osc.frequency.setValueAtTime(783.99, now + 0.2);
+            osc.frequency.setValueAtTime(1046.5, now + 0.32);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+            osc.start(now);
+            osc.stop(now + 0.56);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, now);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.start(now);
+            osc.stop(now + 0.09);
+          }
+        } catch (_) {
+          // Audio blocked or unsupported
+        }
+      }
+
+      // === STORAGE HELPERS ===
+      const STORAGE_KEY = 'ips_smp_kebutuhan_best_v1';
+      function getBestScore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+      function saveBestScore(pct, correct, total) {
+        try {
+          const prev = getBestScore();
+          if (!prev || pct >= prev.pct) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ pct, correct, total }));
+          }
+        } catch (_) {
+          // Storage unavailable
+        }
+      }
+
+      // === DOM REFERENCES ===
+      const el = {
+        viewHome: document.getElementById('viewHome'),
+        viewQuiz: document.getElementById('viewQuiz'),
+        viewResult: document.getElementById('viewResult'),
+        viewStudy: document.getElementById('viewStudy'),
+        navHomeBtn: document.getElementById('navHomeBtn'),
+        navStudyBtn: document.getElementById('navStudyBtn'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        topicPills: document.getElementById('topicPills'),
+        shuffleToggle: document.getElementById('shuffleToggle'),
+        timerToggle: document.getElementById('timerToggle'),
+        bestScoreBadge: document.getElementById('bestScoreBadge'),
+        selectedCountLabel: document.getElementById('selectedCountLabel'),
+        startQuizBtn: document.getElementById('startQuizBtn'),
+        openStudyFromHomeBtn: document.getElementById('openStudyFromHomeBtn'),
+        startFromStudyBtn: document.getElementById('startFromStudyBtn'),
+
+        hudQNum: document.getElementById('hudQNum'),
+        hudQTotal: document.getElementById('hudQTotal'),
+        hudScore: document.getElementById('hudScore'),
+        hudStreak: document.getElementById('hudStreak'),
+        hudTimerChip: document.getElementById('hudTimerChip'),
+        hudTimer: document.getElementById('hudTimer'),
+        quizProgressFill: document.getElementById('quizProgressFill'),
+        exitQuizBtn: document.getElementById('exitQuizBtn'),
+
+        qTopicTag: document.getElementById('qTopicTag'),
+        qTypeBadge: document.getElementById('qTypeBadge'),
+        qText: document.getElementById('qText'),
+        qStimulus: document.getElementById('qStimulus'),
+        qOptions: document.getElementById('qOptions'),
+        feedbackBox: document.getElementById('feedbackBox'),
+        feedbackTitle: document.getElementById('feedbackTitle'),
+        feedbackBody: document.getElementById('feedbackBody'),
+        nextBtn: document.getElementById('nextBtn'),
+
+        resultRingCircle: document.getElementById('resultRingCircle'),
+        resultScoreVal: document.getElementById('resultScoreVal'),
+        resultRankPill: document.getElementById('resultRankPill'),
+        resultHeadline: document.getElementById('resultHeadline'),
+        resultSubtext: document.getElementById('resultSubtext'),
+        resCorrectVal: document.getElementById('resCorrectVal'),
+        resStreakVal: document.getElementById('resStreakVal'),
+        resTimeVal: document.getElementById('resTimeVal'),
+        masteryList: document.getElementById('masteryList'),
+        retryAllBtn: document.getElementById('retryAllBtn'),
+        retryWrongBtn: document.getElementById('retryWrongBtn'),
+        backHomeBtn: document.getElementById('backHomeBtn'),
+        reviewList: document.getElementById('reviewList'),
+
+        exitModal: document.getElementById('exitModal'),
+        cancelExitBtn: document.getElementById('cancelExitBtn'),
+        confirmExitBtn: document.getElementById('confirmExitBtn'),
+
+        priceSlider: document.getElementById('priceSlider'),
+        simPriceLabel: document.getElementById('simPriceLabel'),
+        simQd: document.getElementById('simQd'),
+        simQs: document.getElementById('simQs'),
+        simStatus: document.getElementById('simStatus'),
+        simPriceLine: document.getElementById('simPriceLine'),
+        simDotD: document.getElementById('simDotD'),
+        simDotS: document.getElementById('simDotS')
+      };
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function stopTimer() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        state.elapsedSeconds = 0;
+        el.hudTimer.textContent = '00:00';
+        state.timerId = setInterval(function () {
+          state.elapsedSeconds += 1;
+          el.hudTimer.textContent = formatTime(state.elapsedSeconds);
+        }, 1000);
+      }
+
+      function switchView(name) {
+        state.view = name;
+        el.viewHome.classList.toggle('hidden', name !== 'home');
+        el.viewQuiz.classList.toggle('hidden', name !== 'quiz');
+        el.viewResult.classList.toggle('hidden', name !== 'result');
+        el.viewStudy.classList.toggle('hidden', name !== 'study');
+
+        el.navHomeBtn.classList.toggle('active-tab', name === 'home' || name === 'quiz' || name === 'result');
+        el.navStudyBtn.classList.toggle('active-tab', name === 'study');
+
+        if (name === 'home') {
+          updateBestScoreBadge();
+        }
+      }
+
+      function updateBestScoreBadge() {
+        const best = getBestScore();
+        if (best) {
+          el.bestScoreBadge.textContent = 'Skor Terbaik: ' + best.pct + ' (' + best.correct + '/' + best.total + ' benar)';
+        } else {
+          el.bestScoreBadge.textContent = 'Skor Terbaik: Belum ada';
+        }
+      }
+
+      function getFilteredQuestions(topicId) {
+        if (topicId === 'all') return QUESTION_BANK.slice();
+        return QUESTION_BANK.filter(function (q) { return q.topic === topicId; });
+      }
+
+      function renderTopicPills() {
+        el.topicPills.innerHTML = '';
+        TOPICS.forEach(function (t) {
+          const count = getFilteredQuestions(t.id).length;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'topic-pill' + (state.selectedTopic === t.id ? ' selected' : '');
+          btn.textContent = t.id === 'all' ? t.label : t.label + ' (' + count + ')';
+          btn.addEventListener('click', function () {
+            state.selectedTopic = t.id;
+            playTone('click');
+            renderTopicPills();
+          });
+          el.topicPills.appendChild(btn);
+        });
+        el.selectedCountLabel.textContent = String(getFilteredQuestions(state.selectedTopic).length);
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function beginQuiz(customPool) {
+        state.shuffle = el.shuffleToggle.checked;
+        state.showTimer = el.timerToggle.checked;
+
+        const basePool = customPool && customPool.length ? customPool.slice() : getFilteredQuestions(state.selectedTopic);
+        state.questions = state.shuffle ? shuffleArray(basePool) : basePool;
+        state.currentIndex = 0;
+        state.score = 0;
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.records = [];
+        state.answered = false;
+
+        el.hudTimerChip.classList.toggle('hidden', !state.showTimer);
+        startTimer();
+        switchView('quiz');
+        renderQuestion();
+      }
+
+      function renderStimulus(type) {
+        if (!type) {
+          el.qStimulus.classList.add('hidden');
+          el.qStimulus.innerHTML = '';
+          return;
+        }
+        el.qStimulus.classList.remove('hidden');
+        if (type === 'stores') {
+          el.qStimulus.innerHTML =
+            '<div class="store-cards">' +
+              '<div class="store-card"><div class="store-name">👟 Toko A</div><div class="store-price">Rp150.000</div><div class="store-qual">Kualitas: Sama</div></div>' +
+              '<div class="store-card"><div class="store-name">👟 Toko B</div><div class="store-price">Rp149.000</div><div class="store-qual">Kualitas: Sama</div></div>' +
+              '<div class="store-card"><div class="store-name">👟 Toko C</div><div class="store-price">Rp149.500</div><div class="store-qual">Kualitas: Sama</div></div>' +
+            '</div>';
+        } else if (type === 'demandCurve') {
+          el.qStimulus.innerHTML =
+            '<div style="text-align:center;">' +
+              '<svg viewBox="0 0 320 175" style="max-width:340px;width:100%;height:auto;background:#261233;border-radius:12px;border:1.5px solid #5C9EFF;">' +
+                '<line x1="44" y1="18" x2="44" y2="148" stroke="#E6AB6E" stroke-width="2" />' +
+                '<line x1="44" y1="148" x2="292" y2="148" stroke="#E6AB6E" stroke-width="2" />' +
+                '<text x="12" y="26" fill="#E6AB6E" font-size="11" font-weight="700">Harga (P)</text>' +
+                '<text x="220" y="166" fill="#E6AB6E" font-size="11" font-weight="700">Jumlah (Q)</text>' +
+                '<line x1="78" y1="36" x2="260" y2="132" stroke="#5C9EFF" stroke-width="4" stroke-linecap="round" />' +
+                '<circle cx="105" cy="50" r="5" fill="#E6AB6E" />' +
+                '<text x="114" y="48" fill="#fff" font-size="10.5" font-weight="700">Harga Tinggi → Q Sedikit</text>' +
+                '<circle cx="232" cy="117" r="5" fill="#5C9EFF" stroke="#fff" stroke-width="1.5" />' +
+                '<text x="148" y="138" fill="#cfe5ff" font-size="10.5" font-weight="700">Harga Rendah → Q Banyak</text>' +
+                '<text x="266" y="136" fill="#5C9EFF" font-size="13" font-weight="800">D</text>' +
+              '</svg>' +
+            '</div>';
+        }
+      }
+
+      function renderQuestion() {
+        const q = state.questions[state.currentIndex];
+        const total = state.questions.length;
+        state.answered = false;
+
+        el.hudQNum.textContent = String(state.currentIndex + 1);
+        el.hudQTotal.textContent = String(total);
+        el.hudScore.textContent = String(state.score);
+        el.hudStreak.textContent = String(state.streak);
+        el.quizProgressFill.style.width = ((state.currentIndex / total) * 100) + '%';
+
+        el.qTopicTag.textContent = q.tp;
+        el.qTypeBadge.textContent = q.type;
+        el.qText.textContent = (state.currentIndex + 1) + '. ' + q.question;
+
+        renderStimulus(q.stimulusType);
+
+        el.feedbackBox.classList.add('hidden');
+        el.feedbackBox.classList.remove('is-correct', 'is-wrong');
+        el.nextBtn.classList.add('hidden');
+
+        el.qOptions.innerHTML = '';
+        el.qOptions.classList.toggle('tf-grid', Boolean(q.isTrueFalse));
+        const letters = ['A', 'B', 'C', 'D'];
+
+        q.options.forEach(function (optText, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.dataset.idx = String(idx);
+          btn.innerHTML =
+            '<span class="option-key">' + letters[idx] + '</span>' +
+            '<span>' + optText + '</span>';
+          btn.addEventListener('click', function () {
+            selectOption(idx);
+          });
+          el.qOptions.appendChild(btn);
+        });
+      }
+
+      function selectOption(chosenIdx) {
+        if (state.answered) return;
+        state.answered = true;
+
+        const q = state.questions[state.currentIndex];
+        const isCorrect = chosenIdx === q.answer;
+
+        if (isCorrect) {
+          state.score += 100;
+          state.streak += 1;
+          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+          playTone('correct');
+        } else {
+          state.streak = 0;
+          playTone('wrong');
+        }
+
+        state.records.push({ q: q, chosenIndex: chosenIdx, isCorrect: isCorrect });
+
+        el.hudScore.textContent = String(state.score);
+        el.hudStreak.textContent = String(state.streak);
+        el.quizProgressFill.style.width = (((state.currentIndex + 1) / state.questions.length) * 100) + '%';
+
+        const buttons = el.qOptions.querySelectorAll('.option-btn');
+        buttons.forEach(function (btn, idx) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add('correct');
+          if (idx === chosenIdx && !isCorrect) btn.classList.add('wrong');
+        });
+
+        el.feedbackBox.classList.remove('hidden');
+        el.feedbackBox.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+        el.feedbackTitle.textContent = isCorrect
+          ? '✔ Tepat sekali! (+100 poin)'
+          : '✖ Kurang tepat — perhatikan pembahasannya:';
+        el.feedbackBody.textContent = q.explanation;
+
+        el.nextBtn.textContent = (state.currentIndex + 1 === state.questions.length)
+          ? 'Lihat Hasil Akhir 🏆'
+          : 'Soal Berikutnya ➜';
+        el.nextBtn.classList.remove('hidden');
+      }
+
+      function goNext() {
+        if (!state.answered) return;
+        if (state.currentIndex + 1 < state.questions.length) {
+          state.currentIndex += 1;
+          playTone('click');
+          renderQuestion();
+        } else {
+          finishQuiz();
+        }
+      }
+
+      function finishQuiz() {
+        stopTimer();
+        playTone('finish');
+
+        const total = state.records.length;
+        const correct = state.records.filter(function (r) { return r.isCorrect; }).length;
+        const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+        saveBestScore(pct, correct, total);
+
+        let rank = 'Perintis Ekonomi';
+        let headline = 'Terus berlatih, kamu pasti makin paham!';
+        if (pct >= 90) {
+          rank = 'Pakar Ekonomi Muda';
+          headline = 'Luar biasa! Penguasaan materimu sangat matang.';
+        } else if (pct >= 75) {
+          rank = 'Analis Pasar Andal';
+          headline = 'Bagus sekali! Sebagian besar konsep sudah kamu kuasai.';
+        } else if (pct >= 55) {
+          rank = 'Penjelajah Ekonomi';
+          headline = 'Cukup baik! Tinjau lagi beberapa topik yang masih keliru.';
+        }
+
+        el.resultRankPill.textContent = '★ ' + rank;
+        el.resultHeadline.textContent = headline;
+        el.resultSubtext.textContent = 'Kamu berhasil menjawab ' + correct + ' dari ' + total + ' soal dengan benar pada materi Aktivitas Manusia dalam Memenuhi Kebutuhan.';
+        el.resultScoreVal.textContent = String(pct);
+        el.resCorrectVal.textContent = correct + '/' + total;
+        el.resStreakVal.textContent = String(state.bestStreak);
+        el.resTimeVal.textContent = formatTime(state.elapsedSeconds);
+
+        const circumference = 2 * Math.PI * 62;
+        el.resultRingCircle.style.strokeDashoffset = String(circumference);
+        requestAnimationFrame(function () {
+          el.resultRingCircle.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+        });
+
+        // Topic Mastery Breakdown
+        const topicMap = {};
+        state.records.forEach(function (rec) {
+          const key = rec.q.topic;
+          if (!topicMap[key]) topicMap[key] = { correct: 0, total: 0 };
+          topicMap[key].total += 1;
+          if (rec.isCorrect) topicMap[key].correct += 1;
+        });
+
+        el.masteryList.innerHTML = '';
+        TOPICS.forEach(function (t) {
+          if (t.id === 'all' || !topicMap[t.id]) return;
+          const stat = topicMap[t.id];
+          const tPct = Math.round((stat.correct / stat.total) * 100);
+          const row = document.createElement('div');
+          row.className = 'mastery-row';
+          row.innerHTML =
+            '<div class="mastery-top"><span>' + t.label + '</span><span>' + stat.correct + '/' + stat.total + ' (' + tPct + '%)</span></div>' +
+            '<div class="mastery-bar"><div class="mastery-fill" style="width:' + tPct + '%"></div></div>';
+          el.masteryList.appendChild(row);
+        });
+
+        // Show "Latih Soal yang Salah" button if there are wrong answers
+        const wrongCount = total - correct;
+        el.retryWrongBtn.classList.toggle('hidden', wrongCount === 0);
+        if (wrongCount > 0) {
+          el.retryWrongBtn.textContent = '🎯 Latih ' + wrongCount + ' Soal yang Salah';
+        }
+
+        state.reviewFilter = 'all';
+        document.querySelectorAll('[data-rev-filter]').forEach(function (b) {
+          b.classList.toggle('selected', b.dataset.revFilter === 'all');
+        });
+        renderReviewList();
+        switchView('result');
+      }
+
+      function renderReviewList() {
+        const letters = ['A', 'B', 'C', 'D'];
+        el.reviewList.innerHTML = '';
+
+        const filtered = state.records.filter(function (rec) {
+          if (state.reviewFilter === 'wrong') return !rec.isCorrect;
+          if (state.reviewFilter === 'correct') return rec.isCorrect;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          el.reviewList.innerHTML = '<div class="review-item">Tidak ada soal pada filter ini.</div>';
+          return;
+        }
+
+        filtered.forEach(function (rec, idx) {
+          const div = document.createElement('div');
+          div.className = 'review-item' + (rec.isCorrect ? '' : ' rev-wrong');
+          div.innerHTML =
+            '<div style="font-weight:800; color:var(--banner-dark); margin-bottom:4px;">' +
+              (rec.isCorrect ? '✔ ' : '✖ ') + (idx + 1) + '. ' + rec.q.question +
+            '</div>' +
+            '<div style="font-size:0.84rem; margin-bottom:4px;">' +
+              '<strong>Jawabanmu:</strong> ' + letters[rec.chosenIndex] + '. ' + rec.q.options[rec.chosenIndex] +
+              (rec.isCorrect ? '' : '<br><strong>Kunci Jawaban:</strong> ' + letters[rec.q.answer] + '. ' + rec.q.options[rec.q.answer]) +
+            '</div>' +
+            '<div style="font-size:0.84rem; opacity:0.92;"><strong>Pembahasan:</strong> ' + rec.q.explanation + '</div>';
+          el.reviewList.appendChild(div);
+        });
+      }
+
+      // === EQUILIBRIUM SIMULATOR ===
+      function updateSimulator() {
+        const p = Number(el.priceSlider.value); // 20..80, equilibrium at 50
+        const qd = 100 - p; // 80 down to 20
+        const qs = p;       // 20 up to 80
+
+        el.simPriceLabel.textContent = 'Rp' + p + '.000';
+        el.simQd.textContent = qd + ' unit';
+        el.simQs.textContent = qs + ' unit';
+
+        if (qd === qs) {
+          el.simStatus.textContent = 'Harga Keseimbangan / Harga Pasar (Qd = Qs)';
+          el.simStatus.style.color = '#9df7c4';
+        } else if (p > 50) {
+          el.simStatus.textContent = 'Kelebihan Penawaran (Qs > Qd) — Harga terlalu tinggi';
+          el.simStatus.style.color = '#E6AB6E';
+        } else {
+          el.simStatus.textContent = 'Kelebihan Permintaan (Qd > Qs) — Harga rendah';
+          el.simStatus.style.color = '#8cc2ff';
+        }
+
+        // Map p (20..80) to SVG y (162..36), q (20..80) to SVG x (66..270)
+        const y = 162 - ((p - 20) / 60) * (162 - 36);
+        const xD = 66 + ((qd - 20) / 60) * (270 - 66);
+        const xS = 66 + ((qs - 20) / 60) * (270 - 66);
+
+        el.simPriceLine.setAttribute('y1', y.toFixed(1));
+        el.simPriceLine.setAttribute('y2', y.toFixed(1));
+        el.simDotD.setAttribute('cx', xD.toFixed(1));
+        el.simDotD.setAttribute('cy', y.toFixed(1));
+        el.simDotS.setAttribute('cx', xS.toFixed(1));
+        el.simDotS.setAttribute('cy', y.toFixed(1));
+      }
+
+      // === EVENT LISTENERS ===
+      el.navHomeBtn.addEventListener('click', function () {
+        if (state.view === 'quiz') {
+          el.exitModal.classList.add('open');
+          return;
+        }
+        playTone('click');
+        switchView('home');
+      });
+
+      el.navStudyBtn.addEventListener('click', function () {
+        if (state.view === 'quiz') {
+          el.exitModal.classList.add('open');
+          return;
+        }
+        playTone('click');
+        switchView('study');
+      });
+
+      el.soundToggleBtn.addEventListener('click', function () {
+        state.soundEnabled = !state.soundEnabled;
+        el.soundToggleBtn.setAttribute('aria-pressed', String(state.soundEnabled));
+        el.soundToggleBtn.textContent = state.soundEnabled ? '🔊 Suara: Aktif' : '🔇 Suara: Mati';
+        if (state.soundEnabled) playTone('click');
+      });
+
+      el.startQuizBtn.addEventListener('click', function () {
+        playTone('click');
+        beginQuiz();
+      });
+
+      el.openStudyFromHomeBtn.addEventListener('click', function () {
+        playTone('click');
+        switchView('study');
+      });
+
+      el.startFromStudyBtn.addEventListener('click', function () {
+        playTone('click');
+        beginQuiz();
+      });
+
+      el.nextBtn.addEventListener('click', goNext);
+
+      el.exitQuizBtn.addEventListener('click', function () {
+        el.exitModal.classList.add('open');
+      });
+
+      el.cancelExitBtn.addEventListener('click', function () {
+        el.exitModal.classList.remove('open');
+      });
+
+      el.confirmExitBtn.addEventListener('click', function () {
+        el.exitModal.classList.remove('open');
+        stopTimer();
+        switchView('home');
+      });
+
+      el.retryAllBtn.addEventListener('click', function () {
+        playTone('click');
+        beginQuiz();
+      });
+
+      el.retryWrongBtn.addEventListener('click', function () {
+        const wrongPool = state.records.filter(function (r) { return !r.isCorrect; }).map(function (r) { return r.q; });
+        if (wrongPool.length > 0) {
+          playTone('click');
+          beginQuiz(wrongPool);
+        }
+      });
+
+      el.backHomeBtn.addEventListener('click', function () {
+        playTone('click');
+        switchView('home');
+      });
+
+      document.querySelectorAll('[data-rev-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.reviewFilter = btn.dataset.revFilter;
+          document.querySelectorAll('[data-rev-filter]').forEach(function (b) {
+            b.classList.toggle('selected', b === btn);
+          });
+          renderReviewList();
+        });
+      });
+
+      el.priceSlider.addEventListener('input', updateSimulator);
+
+      // Keyboard shortcuts in Quiz view
+      document.addEventListener('keydown', function (e) {
+        if (state.view !== 'quiz' || el.exitModal.classList.contains('open')) return;
+        const key = e.key.toLowerCase();
+        const keyMap = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+        if (!state.answered && Object.prototype.hasOwnProperty.call(keyMap, key)) {
+          const idx = keyMap[key];
+          const q = state.questions[state.currentIndex];
+          if (q && idx < q.options.length) {
+            selectOption(idx);
+          }
+        } else if (state.answered && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          goNext();
+        }
+      });
+
+      // === INIT ===
+      renderTopicPills();
+      updateBestScoreBadge();
+      updateSimulator();
+      switchView('home');
+    })();
+  </script>
+</body>
+</html>
